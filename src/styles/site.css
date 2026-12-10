@@ -1,0 +1,204 @@
+:root {
+  color-scheme: light dark;
+  --paper: #f3eee4;
+  --ink: #1a1815;
+  --muted: #655e54;
+  --rule: #d6cebf;
+  --accent: #9c2a1e;
+  --pad: clamp(1.25rem, 6vw, 6.5rem);
+  --measure: 34rem;
+  --serif: 'Newsreader Variable', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #11100e;
+    --ink: #ebe5d8;
+    --muted: #a39b8d;
+    --rule: #2e2a25;
+    --accent: #e8806d;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(1.125rem, 1rem + 0.42vw, 1.3125rem);
+  line-height: 1.62;
+  font-optical-sizing: auto;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.page {
+  max-width: 96rem;
+  margin-inline: auto;
+}
+
+/* The line ------------------------------------------------------------ */
+
+.hero {
+  min-height: 56svh;
+  display: grid;
+  align-content: end;
+  padding: var(--pad);
+  padding-bottom: clamp(2rem, 6vh, 4.5rem);
+}
+
+@media (min-width: 48rem) {
+  .hero {
+    min-height: min(84svh, 44rem);
+  }
+}
+
+.hero.hero--short {
+  min-height: 100svh;
+}
+
+h1 {
+  margin: 0;
+  font-weight: 300;
+  font-size: clamp(4.25rem, 15.5vw, 15rem);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.kicker {
+  margin: clamp(1.5rem, 4vh, 2.75rem) 0 0;
+  max-width: 28ch;
+  font-size: 1.2em;
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+/* The letter ---------------------------------------------------------- */
+
+.letter,
+.colophon {
+  margin-inline: var(--pad);
+}
+
+.letter {
+  padding-top: clamp(2.5rem, 7vh, 5rem);
+  border-top: 1px solid var(--rule);
+}
+
+.letter > *,
+.colophon > * {
+  max-width: var(--measure);
+}
+
+/* On wide screens the text column sits to the right of the headline's left
+   edge; the rule above it still runs the full width. */
+@media (min-width: 62rem) {
+  .letter,
+  .colophon {
+    padding-left: 26%;
+  }
+}
+
+.letter p {
+  margin: 0;
+  hanging-punctuation: first;
+  text-wrap: pretty;
+}
+
+.letter p + p {
+  margin-top: 1.15em;
+}
+
+.letter .lead {
+  font-size: 1.22em;
+  line-height: 1.45;
+}
+
+.letter strong {
+  font-weight: 640;
+}
+
+.letter .close {
+  margin-top: 2.2em;
+  font-size: 1.7em;
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+}
+
+.letter .signature {
+  margin-top: 1.6em;
+  display: grid;
+  gap: 0.15em;
+}
+
+.signature .name {
+  font-style: italic;
+  font-size: 1.5em;
+  line-height: 1.2;
+}
+
+.signature .date {
+  font-size: 0.82em;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+/* The small print ------------------------------------------------------ */
+
+.colophon {
+  padding-top: clamp(4rem, 12vh, 8rem);
+  padding-bottom: clamp(2.5rem, 7vh, 5rem);
+  font-size: 0.8em;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.colophon p {
+  margin: 0;
+  padding-top: 1.1em;
+  border-top: 1px solid var(--rule);
+}
+
+@media print {
+  .hero {
+    min-height: 0;
+    padding-top: 0;
+  }
+}
