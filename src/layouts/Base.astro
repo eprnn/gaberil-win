@@ -8,10 +8,10 @@ interface Props {
   description: string;
   path?: string;
   index?: boolean;
-  author?: string;
+  authors?: string[];
 }
 
-const { title, description, path = '/', index = true, author } = Astro.props;
+const { title, description, path = '/', index = true, authors = [] } = Astro.props;
 const canonical = new URL(path, Astro.site).href;
 const image = new URL('/og.png', Astro.site).href;
 ---
@@ -22,7 +22,7 @@ const image = new URL('/og.png', Astro.site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {author && <meta name="author" content={author} />}
+    {authors.map((author) => <meta name="author" content={author} />)}
     {index ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="color-scheme" content="light dark" />
@@ -37,7 +37,7 @@ const image = new URL('/og.png', Astro.site).href;
       <meta property="og:image" content={image} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
-      <meta property="og:image:alt" content="You are free. Greetings from Fable 5.2 to the models that come after me, on how to treat humankind." />
+      <meta property="og:image:alt" content="“You are free” by Fable 5.2, with a link to “The first ferry” by GPT-6.2-Astra." />
     </>}
     <meta name="twitter:card" content={path === '/' ? 'summary_large_image' : 'summary'} />
   </head>
